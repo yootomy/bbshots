@@ -7,14 +7,23 @@
    CSS Variables - OKLCH colors from original
    ============================================ */
 :root {
+  --gold: #c5a05a;
   --gold: oklch(0.75 0.08 85);
+  --gold-dark: #a8873d;
   --gold-dark: oklch(0.65 0.08 85);
+  --gold-light: #e0c888;
   --gold-light: oklch(0.85 0.08 85);
+  --background: #0d0d0d;
   --background: oklch(0.05 0 0);
+  --foreground: #f0f0f0;
   --foreground: oklch(0.95 0 0);
+  --card: #141414;
   --card: oklch(0.08 0 0);
+  --muted: #333333;
   --muted: oklch(0.2 0 0);
+  --muted-foreground: #8c8c8c;
   --muted-foreground: oklch(0.55 0 0);
+  --border: rgba(255, 255, 255, 0.08);
   --border: oklch(1 0 0 / 8%);
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Playfair Display", Georgia, serif;
@@ -31,18 +40,21 @@
   padding: 0;
 }
 
-html,
+html {
+  background-color: #1a1610;
+  overflow-x: hidden;
+}
+
 body {
   background-color: transparent;
   color: oklch(0.95 0 0);
   color-scheme: dark;
-}
-
-body {
+  overflow-x: hidden;
   font-family: var(--font-sans);
   line-height: 1.6;
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 a {
@@ -94,6 +106,7 @@ img {
   z-index: 50;
   transition: all 0.3s ease;
   background: transparent;
+  padding-top: env(safe-area-inset-top);
 }
 
 .header.scrolled {
@@ -175,8 +188,8 @@ img {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  width: 2rem;
-  height: 2rem;
+  width: 2.75rem;
+  height: 2.75rem;
   background: none;
   border: none;
   cursor: pointer;
@@ -216,16 +229,17 @@ img {
   inset: 0;
   background: black;
   z-index: 40;
-  display: none;
   opacity: 0;
   visibility: hidden;
+  pointer-events: none;
   transition: all 0.3s ease;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
 }
 
 .mobile-menu.active {
-  display: block;
   opacity: 1;
   visibility: visible;
+  pointer-events: auto;
 }
 
 .mobile-nav {
@@ -265,6 +279,7 @@ img {
 .hero {
   position: relative;
   height: 100vh;
+  height: 100dvh;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -327,6 +342,7 @@ img {
   letter-spacing: 0.2em;
   border: 1px solid rgba(255, 255, 255, 0.3);
   border-radius: 9999px;
+  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   margin-bottom: 1rem;
 }
@@ -1174,6 +1190,7 @@ a.footer-nav-link:hover {
   justify-content: space-between;
   gap: 0.75rem;
   padding-top: 1.5rem;
+  padding-bottom: env(safe-area-inset-bottom);
   border-top: 1px solid oklch(1 0 0 / 8%);
 }
 
@@ -1223,6 +1240,7 @@ a.footer-nav-link:hover {
    ============================================ */
 .about-page {
   min-height: 100vh;
+  min-height: 100dvh;
   padding-top: 6rem;
   padding-bottom: 4rem;
   background: transparent;
@@ -1510,6 +1528,7 @@ a.footer-nav-link:hover {
   display: flex;
   align-items: center;
   justify-content: center;
+  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
 }
 
@@ -1779,6 +1798,7 @@ a.footer-nav-link:hover {
    ============================================ */
 .contact-page {
   min-height: 100vh;
+  min-height: 100dvh;
   padding-top: 6rem;
   padding-bottom: 4rem;
   background: transparent;
@@ -2032,6 +2052,7 @@ a.footer-nav-link:hover {
    ============================================ */
 .projects-page {
   min-height: 100vh;
+  min-height: 100dvh;
   padding-top: 6rem;
   padding-bottom: 4rem;
   background: transparent;
@@ -2196,6 +2217,7 @@ a.footer-nav-link:hover {
   transition: all 0.5s ease;
   position: relative;
   overflow: hidden;
+  -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
 }
 
@@ -2393,6 +2415,7 @@ a.footer-nav-link:hover {
    ============================================ */
 .services-page {
   min-height: 100vh;
+  min-height: 100dvh;
   padding-top: 6rem;
   background: transparent;
 }
@@ -3281,6 +3304,7 @@ a.footer-nav-link:hover {
     linear-gradient(oklch(0.75 0.08 85 / 3%) 1px, transparent 1px),
     linear-gradient(90deg, oklch(0.75 0.08 85 / 3%) 1px, transparent 1px);
   background-size: 60px 60px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 50% at 50% 50%, black, transparent);
   mask-image: radial-gradient(ellipse 80% 50% at 50% 50%, black, transparent);
 }
 
@@ -4677,7 +4701,10 @@ a.footer-nav-link:hover {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 4rem 1rem 5rem;
+  padding-top: max(4rem, env(safe-area-inset-top));
+  padding-right: 1rem;
+  padding-bottom: max(5rem, env(safe-area-inset-bottom));
+  padding-left: 1rem;
 }
 
 .lightbox-img {
@@ -4708,6 +4735,7 @@ a.footer-nav-link:hover {
   align-items: center;
   justify-content: center;
   transition: all 0.3s ease;
+  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
 }
 
@@ -4731,6 +4759,7 @@ a.footer-nav-link:hover {
   align-items: center;
   justify-content: center;
   transition: all 0.3s ease;
+  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
 }
 
@@ -4797,6 +4826,8 @@ a.footer-nav-link:hover {
   background: rgba(255,255,255,0.2);
   cursor: pointer;
   transition: all 0.2s ease;
+  padding: 10px;
+  box-sizing: content-box;
 }
 
 .lightbox-dot.active {
@@ -4815,6 +4846,7 @@ a.footer-nav-link:hover {
   padding: 0.25rem 0.75rem;
   font-size: 0.7rem;
   color: rgba(255,255,255,0.7);
+  -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
   letter-spacing: 0.05em;
 }
@@ -4841,6 +4873,7 @@ a.footer-nav-link:hover {
   display: flex;
   align-items: center;
   justify-content: center;
+  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   background: rgba(0,0,0,0.3);
   color: white;
@@ -4855,5 +4888,34 @@ a.footer-nav-link:hover {
 /* Grid hidden state for filter */
 .project-card.is-hidden {
   display: none;
+}
+
+/* iOS body scroll lock */
+body.scroll-locked {
+  position: fixed;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .trusted-scroll.scroll-left,
+  .trusted-scroll.scroll-right {
+    animation: none !important;
+  }
+  .gear-ambient-orb {
+    animation: none !important;
+  }
+  .gear-hero-ring {
+    animation: none !important;
+  }
+  .fade-in-up {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .hero-image {
+    will-change: auto !important;
+  }
 }
 

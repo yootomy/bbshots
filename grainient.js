@@ -5,6 +5,11 @@
 (function () {
   'use strict';
 
+  // Skip WebGL on reduced motion preference
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    return;
+  }
+
   // ---- User config ----
   const CONFIG = {
     color1: '#6b6b6b',
@@ -270,8 +275,16 @@ void main(){
   // ---- Render loop ----
   let startTime = performance.now();
   let rafId;
+  let frameCount = 0;
+  const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 
   function render() {
+    frameCount++;
+    // On mobile, render every 2nd frame (30fps) to save battery
+    if (isMobile && frameCount % 2 !== 0) {
+      rafId = requestAnimationFrame(render);
+      return;
+    }
     const elapsed = (performance.now() - startTime) / 1000;
     gl.uniform1f(u.iTime, elapsed);
     gl.drawArrays(gl.TRIANGLES, 0, 6);

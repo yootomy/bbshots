@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Projets - BBShots</title>
     <meta name="description" content="Photographe & Vidéaste professionnel. Sport, Concert, Lifestyle. Suisse & Monde.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -382,13 +382,18 @@
         currentProject = project;
         currentIndex   = index;
         lightbox.classList.add('is-open');
-        document.body.style.overflow = 'hidden';
+        document.body.dataset.scrollY = window.scrollY;
+        document.body.classList.add('scroll-locked');
+        document.body.style.top = `-${window.scrollY}px`;
         showPhoto(index);
     }
 
     function closeLightbox() {
         lightbox.classList.remove('is-open');
-        document.body.style.overflow = '';
+        const scrollY = parseInt(document.body.dataset.scrollY || '0');
+        document.body.classList.remove('scroll-locked');
+        document.body.style.top = '';
+        window.scrollTo(0, scrollY);
     }
 
     function showPhoto(index) {

@@ -34,9 +34,14 @@ document.addEventListener('DOMContentLoaded', () => {
             mobileMenu.classList.toggle('active');
 
             if (mobileMenu.classList.contains('active')) {
-                document.body.style.overflow = 'hidden';
+                document.body.dataset.scrollY = window.scrollY;
+                document.body.classList.add('scroll-locked');
+                document.body.style.top = `-${window.scrollY}px`;
             } else {
-                document.body.style.overflow = '';
+                const scrollY = parseInt(document.body.dataset.scrollY || '0');
+                document.body.classList.remove('scroll-locked');
+                document.body.style.top = '';
+                window.scrollTo(0, scrollY);
             }
         });
 
@@ -45,7 +50,10 @@ document.addEventListener('DOMContentLoaded', () => {
             link.addEventListener('click', () => {
                 mobileMenu.classList.remove('active');
                 mobileMenuBtn.classList.remove('active');
-                document.body.style.overflow = '';
+                const scrollY = parseInt(document.body.dataset.scrollY || '0');
+                document.body.classList.remove('scroll-locked');
+                document.body.style.top = '';
+                window.scrollTo(0, scrollY);
             });
         });
     }
