@@ -354,7 +354,16 @@
         });
     }
 
-    renderCards('all');
+    // ─── FILTRE DEPUIS URL (?filter=sport etc.) ───────────────────────────────
+    const urlParams = new URLSearchParams(window.location.search);
+    const urlFilter = urlParams.get('filter');
+    const initialFilter = urlFilter || 'all';
+    renderCards(initialFilter);
+
+    // Activer le bon bouton filtre
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    const activeBtn = document.querySelector(`.filter-btn[data-filter="${initialFilter}"]`);
+    if (activeBtn) activeBtn.classList.add('active');
 
     // ─── FILTRES ──────────────────────────────────────────────────────────────
     document.querySelectorAll('.filter-btn').forEach(btn => {

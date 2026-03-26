@@ -144,6 +144,14 @@ document.addEventListener('DOMContentLoaded', () => {
         window.addEventListener('scroll', handleExpertiseScroll, { passive: true });
         window.addEventListener('resize', handleExpertiseScroll);
         handleExpertiseScroll();
+
+        // Click → navigate to projects page with filter
+        expertiseCards.forEach(card => {
+            card.addEventListener('click', () => {
+                const category = card.dataset.category;
+                window.location.href = `projects.html?filter=${category}`;
+            });
+        });
     }
 
     // ==========================================

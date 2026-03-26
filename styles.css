@@ -4389,6 +4389,9 @@ a.footer-nav-link:hover {
 .expertise-card {
   flex: 1;
   cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .expertise-card-inner {
